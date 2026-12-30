@@ -27,8 +27,16 @@ extern int verbosity_lv;
 void stout_wrapper(__restrict const su3_soa * const tconf_acc,
 									 __restrict su3_soa * tstout_conf_acc_arr, const int istopo)
 {
-	double max_unitarity_deviation,avg_unitarity_deviation;
 	int stoutsteps=(istopo & act_params.topo_action)?act_params.topo_stout_steps:act_params.stout_steps;
+	stout_wrapper_nlevels(tconf_acc, tstout_conf_acc_arr, istopo, stoutsteps);
+}
+
+// stoutsteps levels into tstout_conf_acc_arr[0..8*stoutsteps-1], rho of the fermions (istopo = 0) or of the
+// topological action (istopo = 1); the array must have room for them
+void stout_wrapper_nlevels(__restrict const su3_soa * const tconf_acc,
+                           __restrict su3_soa * tstout_conf_acc_arr, const int istopo, const int stoutsteps)
+{
+	double max_unitarity_deviation,avg_unitarity_deviation;
 		
 	if(verbosity_lv > 1) 
 		MPI_PRINTF1(":Stouting gauge conf %d times.\n", stoutsteps);

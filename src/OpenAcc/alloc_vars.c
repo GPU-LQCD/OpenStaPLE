@@ -247,6 +247,9 @@ void mem_alloc_extended()
 			
 		int  allocation_steps = ( (act_params.topo_stout_steps>act_params.stout_steps) & (act_params.topo_action==1)?
 															act_params.topo_stout_steps:act_params.stout_steps);
+		// the stouted charge measurement (main.c) smears StoutMeasSteps levels
+		if(meastopo_params.measstout && meastopo_params.stoutmeasstep > allocation_steps)
+			allocation_steps = meastopo_params.stoutmeasstep;
       
 		allocation_check =  POSIX_MEMALIGN_WRAPPER((void **)&gstout_conf_acc_arr, ALIGN, allocation_steps*8*sizeof(su3_soa)); 
 		ALLOCCHECK(allocation_check,gstout_conf_acc_arr ) ;

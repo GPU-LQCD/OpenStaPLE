@@ -409,7 +409,8 @@ void perform_all_measurements(measure_wrapper *meas_wrap_ptr){
     }
 
     if(meastopo_params.measstout && conf_id_iter%meastopo_params.stouteach==0){
-      stout_wrapper(conf_acc,gstout_conf_acc_arr,1);
+      // StoutMeasSteps levels with the rho of the topological action (TopoRho), whatever TopoAct and StoutSteps
+      stout_wrapper_nlevels(conf_acc,gstout_conf_acc_arr,1,meastopo_params.stoutmeasstep);
       meas_wrap_ptr->stout_topo_ch[0]=compute_topological_charge(conf_acc,auxbis_conf_acc,topo_loc);
       for(int ss = 0; ss < meastopo_params.stoutmeasstep; ss+=meastopo_params.stout_measinterval){
         int topoindx =1+ss/meastopo_params.stout_measinterval; 

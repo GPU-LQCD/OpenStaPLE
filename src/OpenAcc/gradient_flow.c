@@ -9,6 +9,10 @@
 #ifdef MULTIDEVICE
 #include "../Mpi/communications.h"
 #endif
+#if NRANKS_D3 > 1
+#include <mpi.h>
+#include "../Mpi/multidev.h"
+#endif
 
 #ifndef ALIGN
 #define ALIGN 128
@@ -126,6 +130,11 @@ static double su3_soa_max_dist(__restrict const su3_soa *A,
             }
         }
     }
+
+#if NRANKS_D3 > 1
+    // the same accept/reject decision and step size on all ranks
+    MPI_Allreduce(MPI_IN_PLACE, &maxd, 1, MPI_DOUBLE, MPI_MAX, devinfo.mpi_comm);
+#endif
 
     // norm by Nc**3
     return sqrt(maxd) / 9.0;

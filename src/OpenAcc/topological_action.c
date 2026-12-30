@@ -60,11 +60,11 @@ double topodynamical_pot(double Q)
 	double igridfloat = (Q+barr)/width;
 	int ngrid= (int) floor((2*barr+widthh)/width);
 	int igrid= (int) floor(igridfloat);
-	double grid[ngrid];
+	double grid[ngrid+1]; // load_topo reads the ngrid+1 points -barr, -barr+width, ..., barr
 	if(verbosity_lv>4)
 		printf("\t\t\tMPI%02d - load_topo(path,barr,width,grid,ngrid)\n",devinfo.myrank);
 	load_topo(act_params.topo_file_path,barr,width,grid,ngrid);
-	if(igrid>=0 && igrid<=ngrid)
+	if(igrid>=0 && igrid<ngrid) // interpolation uses grid[igrid+1]
 		{
 			// interpolate
 			double x0=igrid*width-barr;

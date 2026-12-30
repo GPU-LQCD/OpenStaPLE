@@ -33,6 +33,9 @@ void compute_lambda(__restrict thmat_soa * const L, // Lambda --> ouput (this is
 #if (defined STOUT_FERMIONS) || (defined STOUT_TOPO)
 void stout_wrapper(__restrict const su3_soa * const tconf_acc,
 									 __restrict su3_soa * tstout_conf_acc_arr, const int istopo); // istopo = {0,1} ==> stout steps = {fermionic,topological} stout steps
+// stoutsteps levels, with the rho of the fermions (istopo = 0) or of the topological action (istopo = 1)
+void stout_wrapper_nlevels(__restrict const su3_soa * const tconf_acc,
+                           __restrict su3_soa * tstout_conf_acc_arr, const int istopo, const int stoutsteps);
 #endif
 
 void compute_sigma(__restrict const thmat_soa * const L, // Lambda --> ouput  (una cosa che serve per calcolare la forza fermionica successiva)

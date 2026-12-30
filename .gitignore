@@ -7,3 +7,15 @@
 *.pyc
 *.REMEZ
 run
+# autotools output (autoreconf -f -i)
+/Makefile.in
+/src/Makefile.in
+/tools/Makefile.in
+/aclocal.m4
+/ar-lib
+/autom4te.cache/
+/compile
+/configure
+/depcomp
+/install-sh
+/missing
