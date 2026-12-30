@@ -179,7 +179,7 @@ __common_sources = \
 	tests_and_benchmarks/test_and_benchmarks.c \
 	tests_and_benchmarks/test_and_benchmarks.h 
 
-bin_PROGRAMS = main deo_doe_test inverter_multishift_test hex_smearing_test checkinput confconverter confrestart gradflow_test topo_timeslice_meas fermion_flow_meas fftest
+bin_PROGRAMS = main deo_doe_test inverter_multishift_test hex_smearing_test checkinput confconverter confrestart gradflow_test topo_timeslice_meas fermion_flow_meas fftest topo_chiral_meas stag_eig_test
 
 noinst_LIBRARIES = libdbghook.a
 
@@ -249,6 +249,28 @@ fftest_SOURCES = tools/fftest.c \
 	$(__common_sources)
 
 nodist_fftest_SOURCES = $(__common_generated_sources)
+
+# chiral response of the topological susceptibility: flowed Q, low eigenvalues, traces (see doc/topo_chiral_meas.md)
+__topo_chiral_sources = \
+	OpenAcc/stag_eigensolver.c \
+	OpenAcc/stag_eigensolver.h \
+	Meas/topo_improved.c \
+	Meas/topo_improved.h \
+	Meas/chiral_trace.c \
+	Meas/chiral_trace.h
+
+topo_chiral_meas_SOURCES = tools/topo_chiral_meas.c \
+	$(__topo_chiral_sources) \
+	$(__common_sources)
+
+nodist_topo_chiral_meas_SOURCES = $(__common_generated_sources)
+
+# validation driver for the eigensolver, the improved charge and the traces
+stag_eig_test_SOURCES = tests_and_benchmarks/stag_eig_test.c \
+	$(__topo_chiral_sources) \
+	$(__common_sources)
+
+nodist_stag_eig_test_SOURCES = $(__common_generated_sources)
 
 libdbghook_a_SOURCES = DbgTools/debugger_hook.c
 libdbghook_a_CFLAGS = -O0
